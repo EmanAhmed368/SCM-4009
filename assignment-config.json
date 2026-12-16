@@ -1,0 +1,28 @@
+﻿{
+  "assignmentNumber": 4009,
+  "project": "Equipment Rental / Rental Credits",
+  "services": {
+    "serviceA": "RentalService",
+    "serviceB": "RentalCreditsService"
+  },
+  "resources": [
+    {
+      "resourceId": "4009-R1",
+      "initialCapacity": 4029
+    },
+    {
+      "resourceId": "4009-R2",
+      "initialCapacity": 4034
+    },
+    {
+      "resourceId": "4009-R3",
+      "initialCapacity": 4039
+    }
+  ],
+  "businessRule": {
+    "calculation": "quantity * rentalDays",
+    "minimumRentalDays": 1,
+    "maximumRentalDays": 4
+  },
+  "namespace": "scm-4009"
+}

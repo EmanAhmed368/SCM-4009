@@ -1,0 +1,80 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "RentalCreditsService";
+
+package availability;
+
+service RentalCredits {
+
+  rpc UpdateReservation (UpdateReservationRequest)
+    returns (UpdateReservationResponse);
+
+  rpc CheckAvailability (CheckAvailabilityRequest)
+      returns (CheckAvailabilityResponse);
+
+  rpc ReserveCredits (ReserveCreditsRequest)
+      returns (ReserveCreditsResponse);
+
+  rpc ReleaseCredits (ReleaseCreditsRequest)
+      returns (ReleaseCreditsResponse);
+
+  rpc GetCredits (GetCreditsRequest)
+      returns (GetCreditsResponse);
+}
+
+message CheckAvailabilityRequest {
+  string resource_id = 1;
+  int32 quantity = 2;
+  int32 rental_days = 3;
+}
+
+message CheckAvailabilityResponse {
+  bool is_available = 1;
+  int64 required_credits = 2;
+  int64 available_credits = 3;
+}
+
+message ReserveCreditsRequest {
+  string rental_id = 1;
+  string resource_id = 2;
+  int32 quantity = 3;
+  int32 rental_days = 4;
+}
+
+message ReserveCreditsResponse {
+  bool success = 1;
+  string message = 2;
+  int64 remaining_credits = 3;
+}
+
+message ReleaseCreditsRequest {
+  string rental_id = 1;
+}
+
+message ReleaseCreditsResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetCreditsRequest {
+  string resource_id = 1;
+}
+
+message GetCreditsResponse {
+  string resource_id = 1;
+  int64 total_credits = 2;
+  int64 reserved_credits = 3;
+  int64 available_credits = 4;
+}
+message UpdateReservationRequest {
+  string rental_id = 1;
+  string resource_id = 2;
+  int32 quantity = 3;
+  int32 rental_days = 4;
+}
+
+message UpdateReservationResponse {
+  bool success = 1;
+  string message = 2;
+  int64 remaining_credits = 3;
+}

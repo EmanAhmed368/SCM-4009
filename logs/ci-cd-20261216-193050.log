@@ -1,0 +1,195 @@
+===== SCM-4009 CI/CD started: Wed Dec 16 07:30:50 PM EET 2026 =====
+Step 1: Checking required tools...
+/usr/bin/dotnet
+/usr/bin/docker
+microk8s is running
+high-availability: no
+  datastore master nodes: 127.0.0.1:19001
+  datastore standby nodes: none
+addons:
+  enabled:
+    dns                  # (core) CoreDNS
+    ha-cluster           # (core) Configure high availability on the current node
+    helm                 # (core) Helm - the package manager for Kubernetes
+    helm3                # (core) Helm 3 - the package manager for Kubernetes
+  disabled:
+    cert-manager         # (core) Cloud native certificate management
+    cis-hardening        # (core) Apply CIS K8s hardening
+    community            # (core) The community addons repository
+    dashboard            # (core) The Kubernetes dashboard
+    gpu                  # (core) Alias to nvidia add-on
+    host-access          # (core) Allow Pods connecting to Host services smoothly
+    hostpath-storage     # (core) Storage class; allocates storage from host directory
+    ingress              # (core) Ingress controller for external access
+    kube-ovn             # (core) An advanced network fabric for Kubernetes
+    mayastor             # (core) OpenEBS MayaStor
+    metallb              # (core) Loadbalancer for your Kubernetes cluster
+    metrics-server       # (core) K8s Metrics Server for API access to service metrics
+    minio                # (core) MinIO object storage (DEPRECATED). This addon is deprecated and will be completely removed in the upcoming versions
+    nvidia               # (core) NVIDIA hardware (GPU and network) support
+    observability        # (core) A lightweight observability stack for logs, traces and metrics
+    prometheus           # (core) Prometheus operator for monitoring and logging
+    rbac                 # (core) Role-Based Access Control for authorisation
+    registry             # (core) Private image registry exposed on localhost:32000
+    rook-ceph            # (core) Distributed Ceph storage using Rook
+    storage              # (core) Alias to hostpath-storage add-on, deprecated
+Step 2: Restoring dependencies...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Step 3: Building solution...
+  RentalCreditsService -> /home/eman/SCM-4009/src/RentalCreditsService/bin/Release/net10.0/RentalCreditsService.dll
+  RentalService -> /home/eman/SCM-4009/src/RentalService/bin/Release/net10.0/RentalService.dll
+  SCM4009.Tests -> /home/eman/SCM-4009/tests/SCM4009.Tests/bin/Release/net10.0/SCM4009.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.01
+Step 4: Running automated tests...
+Test run for /home/eman/SCM-4009/tests/SCM4009.Tests/bin/Release/net10.0/SCM4009.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: /home/eman/SCM-4009/test-results/SCM4009-CI.trx
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 88 ms - SCM4009.Tests.dll (net10.0)
+Step 5: Validating Docker Compose...
+Step 6: Building Docker images...
+ Image scm-4009-rental-service:v1 Building 
+ Image scm-4009-rental-credits-service:v1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [rental-credits-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 372B 0.0s done
+#2 DONE 0.1s
+
+#3 [rental-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 386B 0.0s done
+#3 DONE 0.1s
+
+#4 [rental-credits-service internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#4 DONE 0.9s
+
+#5 [rental-credits-service internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#5 DONE 0.9s
+
+#6 [rental-service internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [rental-credits-service final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.0s done
+#7 DONE 0.0s
+
+#8 [rental-service build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#8 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.0s done
+#8 DONE 0.0s
+
+#9 [rental-service internal] load build context
+#9 transferring context: 25.43MB 0.2s done
+#9 DONE 0.3s
+
+#10 [rental-service build 2/4] WORKDIR /src
+#10 CACHED
+
+#11 [rental-service build 3/4] COPY . .
+#11 DONE 2.3s
+
+#12 [rental-service build 4/4] RUN dotnet publish src/RentalService/RentalService.csproj -c Release -o /app/publish
+#12 ...
+
+#13 [rental-credits-service build 4/4] RUN dotnet publish src/RentalCreditsService/RentalCreditsService.csproj -c Release -o /app/publish
+#13 9.342   Determining projects to restore...
+#13 ...
+
+#12 [rental-service build 4/4] RUN dotnet publish src/RentalService/RentalService.csproj -c Release -o /app/publish
+#12 9.378   Determining projects to restore...
+#12 ...
+
+#13 [rental-credits-service build 4/4] RUN dotnet publish src/RentalCreditsService/RentalCreditsService.csproj -c Release -o /app/publish
+#13 147.9   Restored /src/src/RentalCreditsService/RentalCreditsService.csproj (in 2.28 min).
+#13 161.5   RentalCreditsService -> /src/src/RentalCreditsService/bin/Release/net10.0/RentalCreditsService.dll
+#13 161.8   RentalCreditsService -> /app/publish/
+#13 DONE 162.1s
+
+#12 [rental-service build 4/4] RUN dotnet publish src/RentalService/RentalService.csproj -c Release -o /app/publish
+#12 ...
+
+#14 [rental-service final 2/3] WORKDIR /app
+#14 CACHED
+
+#15 [rental-credits-service final 3/3] COPY --from=build /app/publish .
+#15 DONE 0.1s
+
+#16 [rental-credits-service] exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:1025bbf55212a9d3329483530cb65147763864303d43209d5bae6f8a849af7bb done
+#16 exporting config sha256:928f7c3e6f78a76b7e04dadd8c4d26d6f9e9a5c43b495b7c8e44ee7b528f2591 0.0s done
+#16 exporting attestation manifest sha256:e31230d10828f048412b9cff8d38f539f1988e273f3f9d04bfb26a23dae9e497 done
+#16 exporting manifest list sha256:1bb150d07061d9dbe39bd2bdd4d8e1b5ca82cea476e023ca4b3f0f5ff91bd90d done
+#16 naming to docker.io/library/scm-4009-rental-credits-service:v1 done
+#16 unpacking to docker.io/library/scm-4009-rental-credits-service:v1 0.0s done
+#16 DONE 0.3s
+
+#17 [rental-credits-service] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#12 [rental-service build 4/4] RUN dotnet publish src/RentalService/RentalService.csproj -c Release -o /app/publish
+#12 169.2   Restored /src/src/RentalService/RentalService.csproj (in 2.64 min).
+#12 172.0   RentalService -> /src/src/RentalService/bin/Release/net10.0/RentalService.dll
+#12 172.1   RentalService -> /app/publish/
+#12 DONE 172.1s
+
+#18 [rental-service final 3/3] COPY --from=build /app/publish .
+#18 DONE 0.1s
+
+#19 [rental-service] exporting to image
+#19 exporting layers
+#19 exporting layers 0.3s done
+#19 exporting manifest sha256:3e8bbc8f8f49220c4de3d2bc4cb30d312ff42ff7655c03bc77ca772101347a45 done
+#19 exporting config sha256:677f8ee1e568405baed7675e7cb2f55b733de95c740db41b19621a9d384d5cd6 done
+#19 exporting attestation manifest sha256:fc47f778c21af2e906507cff780afac5a29bc5c838c51871a1d43a8ff2a8a165 done
+#19 exporting manifest list sha256:c4071b4c9b8687d0b68121855fdbcfca481bb63bb7ee1f5ba018944e753a12a2 done
+#19 naming to docker.io/library/scm-4009-rental-service:v1 done
+#19 unpacking to docker.io/library/scm-4009-rental-service:v1 0.0s done
+#19 DONE 0.4s
+
+#20 [rental-service] resolving provenance for metadata file
+#20 DONE 0.0s
+ Image scm-4009-rental-credits-service:v1 Built 
+ Image scm-4009-rental-service:v1 Built 
+Step 7: Importing images into MicroK8s...
+Pushing OCI images to 192.168.63.129:25000
+Step 8: Applying Kubernetes namespace and secret...
+namespace/scm-4009 unchanged
+secret/rental-jwt-secret unchanged
+Step 9: Deploying services...
+deployment.apps/rental-credits-service unchanged
+service/rental-credits-service unchanged
+deployment.apps/rental-service unchanged
+service/rental-service unchanged
+Step 10: Restarting deployments to use the new images...
+deployment.apps/rental-credits-service restarted
+deployment.apps/rental-service restarted
+Step 11: Waiting for deployments...
+Waiting for deployment "rental-credits-service" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rental-credits-service" rollout to finish: 1 old replicas are pending termination...
+deployment "rental-credits-service" successfully rolled out
+deployment "rental-service" successfully rolled out
+Step 12: Deployment status...
+NAME                                          READY   STATUS        RESTARTS   AGE
+pod/rental-credits-service-5588bbb85-2bnxn    1/1     Running       0          3s
+pod/rental-credits-service-6ddfc446b4-bgd64   1/1     Terminating   0          122m
+pod/rental-service-59f8b85d7-hzb7z            1/1     Running       0          3s
+pod/rental-service-5c6445df4b-2sqg2           1/1     Terminating   0          34m
+
+NAME                             TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/rental-credits-service   ClusterIP   10.152.183.227   <none>        5238/TCP   122m
+service/rental-service           ClusterIP   10.152.183.105   <none>        8080/TCP   117m
+===== CI/CD SUCCESS: Wed Dec 16 07:34:25 PM EET 2026 =====
+Execution log: /home/eman/SCM-4009/logs/ci-cd-20261216-193050.log
+Test reports: /home/eman/SCM-4009/test-results

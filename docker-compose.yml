@@ -1,0 +1,27 @@
+services:
+  rental-credits-service:
+    build:
+      context: .
+      dockerfile: src/RentalCreditsService/Dockerfile
+    container_name: rental-credits-service
+    environment:
+      Grpc__Port: 5238
+    expose:
+      - "5238"
+    restart: unless-stopped
+
+  rental-service:
+    build:
+      context: .
+      dockerfile: src/RentalService/Dockerfile
+    container_name: rental-service
+    depends_on:
+      - rental-credits-service
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Grpc__Address: http://rental-credits-service:5238
+    ports:
+      - "5047:8080"
+    restart: unless-stopped

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rental-credits-service
+  namespace: scm-4009
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rental-credits-service
+  template:
+    metadata:
+      labels:
+        app: rental-credits-service
+    spec:
+      containers:
+        - name: rental-credits-service
+          image: docker.io/library/scm-4009-rental-credits-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: grpc
+              containerPort: 5238
+          env:
+            - name: Grpc__Port
+              value: "5238"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rental-credits-service
+  namespace: scm-4009
+spec:
+  type: ClusterIP
+  selector:
+    app: rental-credits-service
+  ports:
+    - name: grpc
+      port: 5238
+      targetPort: 5238
+      protocol: TCP

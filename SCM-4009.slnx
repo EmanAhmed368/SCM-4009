@@ -3,4 +3,7 @@
     <Project Path="src/RentalCreditsService/RentalCreditsService.csproj" />
     <Project Path="src/RentalService/RentalService.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SCM4009.Tests/SCM4009.Tests.csproj" />
+  </Folder>
 </Solution>

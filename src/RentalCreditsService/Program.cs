@@ -1,14 +1,27 @@
+using RentalCreditsService.Data;
 using RentalCreditsService.Services;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddGrpc();
+builder.Services.AddSingleton<CreditStore>();
+
+var grpcPort = builder.Configuration.GetValue<int?>("Grpc:Port") ?? 5238;
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(grpcPort, listenOptions =>
+    {
+        listenOptions.Protocols = HttpProtocols.Http2;
+    });
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-app.MapGrpcService<GreeterService>();
-app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
+app.MapGrpcService<RentalCreditsGrpcService>();
+
+app.MapGet("/", () =>
+    "Rental Credits Service is running. Use a gRPC client to communicate with this service.");
 
 app.Run();

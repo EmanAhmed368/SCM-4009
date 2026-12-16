@@ -1,0 +1,58 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rental-service
+  namespace: scm-4009
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rental-service
+  template:
+    metadata:
+      labels:
+        app: rental-service
+    spec:
+      containers:
+        - name: rental-service
+          image: docker.io/library/scm-4009-rental-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: Grpc__Address
+              value: "http://rental-credits-service:5238"
+            - name: Jwt__SecretKey
+              valueFrom:
+                secretKeyRef:
+                  name: rental-jwt-secret
+                  key: Jwt__SecretKey
+            - name: Auth__AdminPassword
+              valueFrom:
+                secretKeyRef:
+                  name: rental-jwt-secret
+                  key: Auth__AdminPassword
+            - name: Auth__UserPassword
+              valueFrom:
+                secretKeyRef:
+                  name: rental-jwt-secret
+                  key: Auth__UserPassword
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rental-service
+  namespace: scm-4009
+spec:
+  type: ClusterIP
+  selector:
+    app: rental-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
